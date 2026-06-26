@@ -1,0 +1,49 @@
+# Claude / Anthropic rule set
+# Format: Clash/Mihomo classical rule-provider payload.
+# Usage in config:
+#   rule-providers:
+#     Claude:
+#       type: http
+#       behavior: classical
+#       url: https://raw.githubusercontent.com/<user>/<repo>/<branch>/Claude.yaml
+#   rules:
+#     - RULE-SET,Claude,AI
+
+payload:
+  # Core domains
+  - DOMAIN-SUFFIX,anthropic.com
+  - DOMAIN-SUFFIX,claude.ai
+  - DOMAIN-SUFFIX,claude.com
+  - DOMAIN-SUFFIX,clau.de
+  - DOMAIN-SUFFIX,claude.site
+  - DOMAIN-SUFFIX,claudemcpclient.com
+  - DOMAIN-SUFFIX,claudemcpcontent.com
+  - DOMAIN-SUFFIX,claudeusercontent.com
+  - DOMAIN-SUFFIX,modelcontextprotocol.io
+
+  # CDN and static assets
+  - DOMAIN,servd-anthropic-website.b-cdn.net
+  - DOMAIN,anthropic.com.cdn.cloudflare.net
+
+  # Authentication and content
+  - DOMAIN,anthropic.auth0.com
+  - DOMAIN,anthropic-com.ghost.io
+
+  # Feature flags, analytics, telemetry, and risk checks
+  - DOMAIN,cdn.growthbook.io
+  - DOMAIN,cdn.usefathom.com
+  - DOMAIN-SUFFIX,statsigapi.net
+  - DOMAIN-SUFFIX,sentry.io
+  - DOMAIN-SUFFIX,datadoghq.com
+  - DOMAIN-SUFFIX,datadoghq-browser-agent.com
+  - DOMAIN-KEYWORD,datadog
+  - DOMAIN-KEYWORD,sift
+
+  # Support and third-party widgets
+  - DOMAIN-SUFFIX,intercom.io
+  - DOMAIN-SUFFIX,intercomcdn.com
+
+  # Anthropic network fallback
+  - IP-CIDR,160.79.104.0/21,no-resolve
+  - IP-CIDR6,2607:6bc0::/32,no-resolve
+  - IP-ASN,399358,no-resolve
